@@ -1,0 +1,488 @@
+﻿<?xml version="1.0"?>
+<DTS:Executable xmlns:DTS="www.microsoft.com/SqlServer/Dts"
+  DTS:refId="Package"
+  DTS:CreationDate="12/2/2026 10:36:26 AM"
+  DTS:CreationName="Microsoft.Package"
+  DTS:CreatorComputerName="YADER_SIEZAR"
+  DTS:CreatorName="YADER_SIEZAR\yader"
+  DTS:DTSID="{6DCF2CA5-8969-4C50-9D5C-D8E02A9CE247}"
+  DTS:ExecutableType="Microsoft.Package"
+  DTS:LastModifiedProductVersion="17.0.1016.0"
+  DTS:LocaleID="5130"
+  DTS:ObjectName="04_Carga_Fact_Inventario"
+  DTS:PackageType="5"
+  DTS:VersionBuild="4"
+  DTS:VersionGUID="{E2E3B04C-250A-4B88-B667-0F66AC24FC62}">
+  <DTS:Property
+    DTS:Name="PackageFormatVersion">8</DTS:Property>
+  <DTS:Variables />
+  <DTS:Executables>
+    <DTS:Executable
+      DTS:refId="Package\Borrar inventario de hoy"
+      DTS:CreationName="Microsoft.ExecuteSQLTask"
+      DTS:Description="Execute SQL Task"
+      DTS:DTSID="{3BD2217D-C194-4058-8185-2274E053FECA}"
+      DTS:ExecutableType="Microsoft.ExecuteSQLTask"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="Borrar inventario de hoy"
+      DTS:TaskContact="Execute SQL Task; Microsoft Corporation; SQL Server 2025; © 2025 Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1"
+      DTS:ThreadHint="0">
+      <DTS:Variables />
+      <DTS:ObjectData>
+        <SQLTask:SqlTaskData
+          SQLTask:Connection="{91648A92-C1DA-451F-986A-A4AFA225020D}"
+          SQLTask:SqlStatementSource="DELETE FROM dw.Fact_Inventario&#xA;WHERE fecha_key = CONVERT(INT, CONVERT(CHAR(8), GETDATE(), 112));" xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask" />
+      </DTS:ObjectData>
+    </DTS:Executable>
+    <DTS:Executable
+      DTS:refId="Package\Fact_Inventario"
+      DTS:CreationName="Microsoft.Pipeline"
+      DTS:Description="Tarea Flujo de datos"
+      DTS:DTSID="{3CD9A00C-F4D1-4AE3-AC5E-4625E671709A}"
+      DTS:ExecutableType="Microsoft.Pipeline"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="Fact_Inventario"
+      DTS:TaskContact="Performs high-performance data extraction, transformation and loading;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1">
+      <DTS:Variables />
+      <DTS:ObjectData>
+        <pipeline
+          version="1">
+          <components>
+            <component
+              refId="Package\Fact_Inventario\Destino de OLE DB"
+              componentClassID="Microsoft.OLEDBDestination"
+              contactInfo="Destino de OLE DB;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; Todos los derechos reservados; http://www.microsoft.com/sql/support;4"
+              description="Destino de OLE DB"
+              name="Destino de OLE DB"
+              usesDispositions="true"
+              version="4">
+              <properties>
+                <property
+                  dataType="System.Int32"
+                  description="Número de segundos antes de que se agote el tiempo de espera de un comando. Un valor de 0 indica un tiempo de espera infinito."
+                  name="CommandTimeout">0</property>
+                <property
+                  dataType="System.String"
+                  description="Especifica el nombre del objeto de base de datos usado para abrir un conjunto de filas."
+                  name="OpenRowset">[dw].[Fact_Inventario]</property>
+                <property
+                  dataType="System.String"
+                  description="Especifica la variable que contiene el nombre del objeto de base de datos usado para abrir un conjunto de filas."
+                  name="OpenRowsetVariable"></property>
+                <property
+                  dataType="System.String"
+                  description="Comando SQL para ejecutar."
+                  name="SqlCommand"
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor"></property>
+                <property
+                  dataType="System.Int32"
+                  description="Especifica la página de códigos de columna para utilizar cuando la información de página de códigos no está disponible en el origen de datos."
+                  name="DefaultCodePage">1252</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Fuerza el uso del valor de la propiedad DefaultCodePage al describir datos de caracteres."
+                  name="AlwaysUseDefaultCodePage">false</property>
+                <property
+                  dataType="System.Int32"
+                  description="Especifica el modo utilizado para obtener acceso a la base de datos."
+                  name="AccessMode"
+                  typeConverter="AccessMode">3</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Indica si los valores proporcionados para columnas de identidad se van a copiar al destino. Si es False, los valores de las columnas de identidad se generan automáticamente en el destino. Solo se aplica si está activada la carga rápida."
+                  name="FastLoadKeepIdentity">false</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Indica si las columnas que contienen NULL tendrán NULL insertado en el destino. Si es False, las columnas que contienen NULL tendrán sus valores predeterminados insertados en el destino. Solo se aplica si está activada la carga rápida."
+                  name="FastLoadKeepNulls">true</property>
+                <property
+                  dataType="System.String"
+                  description="Especifica opciones para usar con la carga rápida. Solo se aplica si está activada la carga rápida."
+                  name="FastLoadOptions">TABLOCK,CHECK_CONSTRAINTS</property>
+                <property
+                  dataType="System.Int32"
+                  description="Especifica cuándo se emiten confirmaciones durante la inserción de datos. El valor 0 especifica que se emitirá una confirmación al final de la inserción de datos. Solo se aplica si está activada la carga rápida."
+                  name="FastLoadMaxInsertCommitSize">2147483647</property>
+              </properties>
+              <connections>
+                <connection
+                  refId="Package\Fact_Inventario\Destino de OLE DB.Connections[OleDbConnection]"
+                  connectionManagerID="{91648A92-C1DA-451F-986A-A4AFA225020D}:external"
+                  connectionManagerRefId="Project.ConnectionManagers[BikeStoresDW_Destino]"
+                  description="La conexión de tiempo de ejecución OLE DB usada para obtener acceso a la base de datos."
+                  name="OleDbConnection" />
+              </connections>
+              <inputs>
+                <input
+                  refId="Package\Fact_Inventario\Destino de OLE DB.Inputs[Entrada de destino de OLE DB]"
+                  errorOrTruncationOperation="Insertar"
+                  errorRowDisposition="FailComponent"
+                  hasSideEffects="true"
+                  name="Entrada de destino de OLE DB">
+                  <inputColumns>
+                    <inputColumn
+                      refId="Package\Fact_Inventario\Destino de OLE DB.Inputs[Entrada de destino de OLE DB].Columns[fecha_key]"
+                      cachedDataType="i4"
+                      cachedName="fecha_key"
+                      externalMetadataColumnId="Package\Fact_Inventario\Destino de OLE DB.Inputs[Entrada de destino de OLE DB].ExternalColumns[fecha_key]"
+                      lineageId="Package\Fact_Inventario\Origen de OLE DB.Outputs[Salida de origen de OLE DB].Columns[fecha_key]" />
+                    <inputColumn
+                      refId="Package\Fact_Inventario\Destino de OLE DB.Inputs[Entrada de destino de OLE DB].Columns[producto_key]"
+                      cachedDataType="i4"
+                      cachedName="producto_key"
+                      externalMetadataColumnId="Package\Fact_Inventario\Destino de OLE DB.Inputs[Entrada de destino de OLE DB].ExternalColumns[producto_key]"
+                      lineageId="Package\Fact_Inventario\Origen de OLE DB.Outputs[Salida de origen de OLE DB].Columns[producto_key]" />
+                    <inputColumn
+                      refId="Package\Fact_Inventario\Destino de OLE DB.Inputs[Entrada de destino de OLE DB].Columns[sucursal_key]"
+                      cachedDataType="i4"
+                      cachedName="sucursal_key"
+                      externalMetadataColumnId="Package\Fact_Inventario\Destino de OLE DB.Inputs[Entrada de destino de OLE DB].ExternalColumns[sucursal_key]"
+                      lineageId="Package\Fact_Inventario\Origen de OLE DB.Outputs[Salida de origen de OLE DB].Columns[sucursal_key]" />
+                    <inputColumn
+                      refId="Package\Fact_Inventario\Destino de OLE DB.Inputs[Entrada de destino de OLE DB].Columns[cantidad_inventario]"
+                      cachedDataType="i4"
+                      cachedName="cantidad_inventario"
+                      externalMetadataColumnId="Package\Fact_Inventario\Destino de OLE DB.Inputs[Entrada de destino de OLE DB].ExternalColumns[cantidad_inventario]"
+                      lineageId="Package\Fact_Inventario\Origen de OLE DB.Outputs[Salida de origen de OLE DB].Columns[cantidad_inventario]" />
+                  </inputColumns>
+                  <externalMetadataColumns
+                    isUsed="True">
+                    <externalMetadataColumn
+                      refId="Package\Fact_Inventario\Destino de OLE DB.Inputs[Entrada de destino de OLE DB].ExternalColumns[fecha_key]"
+                      dataType="i4"
+                      name="fecha_key" />
+                    <externalMetadataColumn
+                      refId="Package\Fact_Inventario\Destino de OLE DB.Inputs[Entrada de destino de OLE DB].ExternalColumns[producto_key]"
+                      dataType="i4"
+                      name="producto_key" />
+                    <externalMetadataColumn
+                      refId="Package\Fact_Inventario\Destino de OLE DB.Inputs[Entrada de destino de OLE DB].ExternalColumns[sucursal_key]"
+                      dataType="i4"
+                      name="sucursal_key" />
+                    <externalMetadataColumn
+                      refId="Package\Fact_Inventario\Destino de OLE DB.Inputs[Entrada de destino de OLE DB].ExternalColumns[cantidad_inventario]"
+                      dataType="i4"
+                      name="cantidad_inventario" />
+                  </externalMetadataColumns>
+                </input>
+              </inputs>
+              <outputs>
+                <output
+                  refId="Package\Fact_Inventario\Destino de OLE DB.Outputs[Salida de error de destino de OLE DB]"
+                  exclusionGroup="1"
+                  isErrorOut="true"
+                  name="Salida de error de destino de OLE DB"
+                  synchronousInputId="Package\Fact_Inventario\Destino de OLE DB.Inputs[Entrada de destino de OLE DB]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\Fact_Inventario\Destino de OLE DB.Outputs[Salida de error de destino de OLE DB].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\Fact_Inventario\Destino de OLE DB.Outputs[Salida de error de destino de OLE DB].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\Fact_Inventario\Destino de OLE DB.Outputs[Salida de error de destino de OLE DB].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\Fact_Inventario\Destino de OLE DB.Outputs[Salida de error de destino de OLE DB].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+            <component
+              refId="Package\Fact_Inventario\Origen de OLE DB"
+              componentClassID="Microsoft.OLEDBSource"
+              contactInfo="Origen de OLE DB;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; Todos los derechos reservados; http://www.microsoft.com/sql/support;7"
+              description="Origen de OLE DB"
+              name="Origen de OLE DB"
+              usesDispositions="true"
+              version="7">
+              <properties>
+                <property
+                  dataType="System.Int32"
+                  description="Número de segundos antes de que se agote el tiempo de espera de un comando. Un valor de 0 indica un tiempo de espera infinito."
+                  name="CommandTimeout">0</property>
+                <property
+                  dataType="System.String"
+                  description="Especifica el nombre del objeto de base de datos usado para abrir un conjunto de filas."
+                  name="OpenRowset"></property>
+                <property
+                  dataType="System.String"
+                  description="Especifica la variable que contiene el nombre del objeto de base de datos usado para abrir un conjunto de filas."
+                  name="OpenRowsetVariable"></property>
+                <property
+                  dataType="System.String"
+                  description="Comando SQL para ejecutar."
+                  name="SqlCommand"
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor">SELECT
+    CONVERT(INT, CONVERT(CHAR(8), GETDATE(), 112)) AS fecha_key,
+    dp.producto_key,
+    ds.sucursal_key,
+    s.quantity AS cantidad_inventario
+FROM stg.stocks s
+JOIN dw.Dim_Producto dp ON dp.producto_id = s.product_id AND dp.es_actual = 1
+JOIN dw.Dim_Sucursal ds ON ds.sucursal_id = s.store_id;</property>
+                <property
+                  dataType="System.String"
+                  description="Variable que contiene el comando SQL para ejecutar."
+                  name="SqlCommandVariable"></property>
+                <property
+                  dataType="System.Int32"
+                  description="Especifica la página de códigos de columna para utilizar cuando la información de página de códigos no está disponible en el origen de datos."
+                  name="DefaultCodePage">1252</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Fuerza el uso del valor de la propiedad DefaultCodePage al describir datos de caracteres."
+                  name="AlwaysUseDefaultCodePage">false</property>
+                <property
+                  dataType="System.Int32"
+                  description="Especifica el modo utilizado para obtener acceso a la base de datos."
+                  name="AccessMode"
+                  typeConverter="AccessMode">2</property>
+                <property
+                  dataType="System.String"
+                  description="Asignaciones entre los parámetros del comando SQL y las variables."
+                  name="ParameterMapping"></property>
+              </properties>
+              <connections>
+                <connection
+                  refId="Package\Fact_Inventario\Origen de OLE DB.Connections[OleDbConnection]"
+                  connectionManagerID="{91648A92-C1DA-451F-986A-A4AFA225020D}:external"
+                  connectionManagerRefId="Project.ConnectionManagers[BikeStoresDW_Destino]"
+                  description="La conexión de tiempo de ejecución OLE DB usada para obtener acceso a la base de datos."
+                  name="OleDbConnection" />
+              </connections>
+              <outputs>
+                <output
+                  refId="Package\Fact_Inventario\Origen de OLE DB.Outputs[Salida de origen de OLE DB]"
+                  name="Salida de origen de OLE DB">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\Fact_Inventario\Origen de OLE DB.Outputs[Salida de origen de OLE DB].Columns[fecha_key]"
+                      dataType="i4"
+                      errorOrTruncationOperation="Conversión"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Fact_Inventario\Origen de OLE DB.Outputs[Salida de origen de OLE DB].ExternalColumns[fecha_key]"
+                      lineageId="Package\Fact_Inventario\Origen de OLE DB.Outputs[Salida de origen de OLE DB].Columns[fecha_key]"
+                      name="fecha_key"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Fact_Inventario\Origen de OLE DB.Outputs[Salida de origen de OLE DB].Columns[producto_key]"
+                      dataType="i4"
+                      errorOrTruncationOperation="Conversión"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Fact_Inventario\Origen de OLE DB.Outputs[Salida de origen de OLE DB].ExternalColumns[producto_key]"
+                      lineageId="Package\Fact_Inventario\Origen de OLE DB.Outputs[Salida de origen de OLE DB].Columns[producto_key]"
+                      name="producto_key"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Fact_Inventario\Origen de OLE DB.Outputs[Salida de origen de OLE DB].Columns[sucursal_key]"
+                      dataType="i4"
+                      errorOrTruncationOperation="Conversión"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Fact_Inventario\Origen de OLE DB.Outputs[Salida de origen de OLE DB].ExternalColumns[sucursal_key]"
+                      lineageId="Package\Fact_Inventario\Origen de OLE DB.Outputs[Salida de origen de OLE DB].Columns[sucursal_key]"
+                      name="sucursal_key"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Fact_Inventario\Origen de OLE DB.Outputs[Salida de origen de OLE DB].Columns[cantidad_inventario]"
+                      dataType="i4"
+                      errorOrTruncationOperation="Conversión"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Fact_Inventario\Origen de OLE DB.Outputs[Salida de origen de OLE DB].ExternalColumns[cantidad_inventario]"
+                      lineageId="Package\Fact_Inventario\Origen de OLE DB.Outputs[Salida de origen de OLE DB].Columns[cantidad_inventario]"
+                      name="cantidad_inventario"
+                      truncationRowDisposition="FailComponent" />
+                  </outputColumns>
+                  <externalMetadataColumns
+                    isUsed="True">
+                    <externalMetadataColumn
+                      refId="Package\Fact_Inventario\Origen de OLE DB.Outputs[Salida de origen de OLE DB].ExternalColumns[fecha_key]"
+                      dataType="i4"
+                      name="fecha_key" />
+                    <externalMetadataColumn
+                      refId="Package\Fact_Inventario\Origen de OLE DB.Outputs[Salida de origen de OLE DB].ExternalColumns[producto_key]"
+                      dataType="i4"
+                      name="producto_key" />
+                    <externalMetadataColumn
+                      refId="Package\Fact_Inventario\Origen de OLE DB.Outputs[Salida de origen de OLE DB].ExternalColumns[sucursal_key]"
+                      dataType="i4"
+                      name="sucursal_key" />
+                    <externalMetadataColumn
+                      refId="Package\Fact_Inventario\Origen de OLE DB.Outputs[Salida de origen de OLE DB].ExternalColumns[cantidad_inventario]"
+                      dataType="i4"
+                      name="cantidad_inventario" />
+                  </externalMetadataColumns>
+                </output>
+                <output
+                  refId="Package\Fact_Inventario\Origen de OLE DB.Outputs[Salida de error de origen de OLE DB]"
+                  isErrorOut="true"
+                  name="Salida de error de origen de OLE DB">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\Fact_Inventario\Origen de OLE DB.Outputs[Salida de error de origen de OLE DB].Columns[fecha_key]"
+                      dataType="i4"
+                      lineageId="Package\Fact_Inventario\Origen de OLE DB.Outputs[Salida de error de origen de OLE DB].Columns[fecha_key]"
+                      name="fecha_key" />
+                    <outputColumn
+                      refId="Package\Fact_Inventario\Origen de OLE DB.Outputs[Salida de error de origen de OLE DB].Columns[producto_key]"
+                      dataType="i4"
+                      lineageId="Package\Fact_Inventario\Origen de OLE DB.Outputs[Salida de error de origen de OLE DB].Columns[producto_key]"
+                      name="producto_key" />
+                    <outputColumn
+                      refId="Package\Fact_Inventario\Origen de OLE DB.Outputs[Salida de error de origen de OLE DB].Columns[sucursal_key]"
+                      dataType="i4"
+                      lineageId="Package\Fact_Inventario\Origen de OLE DB.Outputs[Salida de error de origen de OLE DB].Columns[sucursal_key]"
+                      name="sucursal_key" />
+                    <outputColumn
+                      refId="Package\Fact_Inventario\Origen de OLE DB.Outputs[Salida de error de origen de OLE DB].Columns[cantidad_inventario]"
+                      dataType="i4"
+                      lineageId="Package\Fact_Inventario\Origen de OLE DB.Outputs[Salida de error de origen de OLE DB].Columns[cantidad_inventario]"
+                      name="cantidad_inventario" />
+                    <outputColumn
+                      refId="Package\Fact_Inventario\Origen de OLE DB.Outputs[Salida de error de origen de OLE DB].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\Fact_Inventario\Origen de OLE DB.Outputs[Salida de error de origen de OLE DB].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\Fact_Inventario\Origen de OLE DB.Outputs[Salida de error de origen de OLE DB].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\Fact_Inventario\Origen de OLE DB.Outputs[Salida de error de origen de OLE DB].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+          </components>
+          <paths>
+            <path
+              refId="Package\Fact_Inventario.Paths[Salida de origen de OLE DB]"
+              endId="Package\Fact_Inventario\Destino de OLE DB.Inputs[Entrada de destino de OLE DB]"
+              name="Salida de origen de OLE DB"
+              startId="Package\Fact_Inventario\Origen de OLE DB.Outputs[Salida de origen de OLE DB]" />
+          </paths>
+        </pipeline>
+      </DTS:ObjectData>
+    </DTS:Executable>
+  </DTS:Executables>
+  <DTS:PrecedenceConstraints>
+    <DTS:PrecedenceConstraint
+      DTS:refId="Package.PrecedenceConstraints[Constraint]"
+      DTS:CreationName=""
+      DTS:DTSID="{3B20C750-7B35-4F54-BBA0-5E496410D1D2}"
+      DTS:From="Package\Borrar inventario de hoy"
+      DTS:LogicalAnd="True"
+      DTS:ObjectName="Constraint"
+      DTS:To="Package\Fact_Inventario" />
+  </DTS:PrecedenceConstraints>
+  <DTS:DesignTimeProperties><![CDATA[<?xml version="1.0"?>
+<!--This CDATA section contains the layout information of the package. The section includes information such as (x,y) coordinates, width, and height.-->
+<!--If you manually edit this section and make a mistake, you can delete it. -->
+<!--The package will still be able to load normally but the previous layout information will be lost and the designer will automatically re-arrange the elements on the design surface.-->
+<Objects
+  Version="8">
+  <!--Each node below will contain properties that do not affect runtime behavior.-->
+  <Package
+    design-time-name="Package">
+    <LayoutInfo>
+      <GraphLayout
+        Capacity="4" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssgle="clr-namespace:Microsoft.SqlServer.Graph.LayoutEngine;assembly=Microsoft.SqlServer.Graph" xmlns:assembly="http://schemas.microsoft.com/winfx/2006/xaml">
+        <NodeLayout
+          Size="188.8,41.6"
+          Id="Package\Borrar inventario de hoy"
+          TopLeft="71.6666627509728,53.7333329596784" />
+        <NodeLayout
+          Size="150.4,41.6"
+          Id="Package\Fact_Inventario"
+          TopLeft="88.3333285070129,167.266665503515" />
+        <EdgeLayout
+          Id="Package.PrecedenceConstraints[Constraint]"
+          TopLeft="164.799995628993,95.3333329596784">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="0,71.9333325438368"
+              Start="0,0"
+              End="0,64.4333325438368">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,64.4333325438368" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+      </GraphLayout>
+    </LayoutInfo>
+  </Package>
+  <TaskHost
+    design-time-name="Package\Fact_Inventario">
+    <LayoutInfo>
+      <GraphLayout
+        Capacity="4" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssgle="clr-namespace:Microsoft.SqlServer.Graph.LayoutEngine;assembly=Microsoft.SqlServer.Graph" xmlns:assembly="http://schemas.microsoft.com/winfx/2006/xaml">
+        <NodeLayout
+          Size="164.8,41.6"
+          Id="Package\Fact_Inventario\Origen de OLE DB"
+          TopLeft="120.99999819696,64.9999990314245" />
+        <NodeLayout
+          Size="168.8,41.6"
+          Id="Package\Fact_Inventario\Destino de OLE DB"
+          TopLeft="120.999998196959,210.999996855855" />
+        <EdgeLayout
+          Id="Package\Fact_Inventario.Paths[Salida de origen de OLE DB]"
+          TopLeft="204.39999819696,106.599999031425">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="0,104.39999782443"
+              Start="0,0"
+              End="0,96.8999978244304">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,96.8999978244304" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+      </GraphLayout>
+    </LayoutInfo>
+  </TaskHost>
+  <PipelineComponentMetadata
+    design-time-name="Package\Fact_Inventario\Origen de OLE DB">
+    <Properties>
+      <Property>
+        <Name>DataSourceViewID</Name>
+      </Property>
+    </Properties>
+  </PipelineComponentMetadata>
+  <PipelineComponentMetadata
+    design-time-name="Package\Fact_Inventario\Destino de OLE DB">
+    <Properties>
+      <Property>
+        <Name>DataSourceViewID</Name>
+      </Property>
+      <Property>
+        <Name>TableInfoObjectType</Name>
+        <Value
+          type="q2:string">Table</Value>
+      </Property>
+    </Properties>
+  </PipelineComponentMetadata>
+</Objects>]]></DTS:DesignTimeProperties>
+</DTS:Executable>

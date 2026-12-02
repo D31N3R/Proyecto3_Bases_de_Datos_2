@@ -11,8 +11,8 @@
   DTS:LocaleID="5130"
   DTS:ObjectName="03_Carga_Fact_Ventas"
   DTS:PackageType="5"
-  DTS:VersionBuild="4"
-  DTS:VersionGUID="{361D09EA-2999-4728-8095-4543541379EA}">
+  DTS:VersionBuild="5"
+  DTS:VersionGUID="{D465600F-6ED2-4DF3-A654-938F32022D1E}">
   <DTS:Property
     DTS:Name="PackageFormatVersion">8</DTS:Property>
   <DTS:Variables />
@@ -825,51 +825,51 @@ JOIN dw.Dim_Empleado  de  ON de.empleado_id = o.staff_id;</property>
       DTS:To="Package\Fact_Ventas" />
   </DTS:PrecedenceConstraints>
   <DTS:DesignTimeProperties><![CDATA[<?xml version="1.0"?>
-<!--Esta sección CDATA contiene la información de diseño del paquete. Esta sección incluye información como, por ejemplo, las coordenadas (x,y), el ancho y el alto.-->
-<!--Si edita manualmente esta sección y comete un error, puede eliminarlo. -->
-<!--El paquete podrá cargarse normalmente, pero se perderá la información de diseño anterior y el diseñador reorganizará los elementos automáticamente en la superficie de diseño.-->
+<!--This CDATA section contains the layout information of the package. The section includes information such as (x,y) coordinates, width, and height.-->
+<!--If you manually edit this section and make a mistake, you can delete it. -->
+<!--The package will still be able to load normally but the previous layout information will be lost and the designer will automatically re-arrange the elements on the design surface.-->
 <Objects
   Version="8">
-  <!--Cada uno de los nodos siguientes contiene propiedades que no afectan al comportamiento en tiempo de ejecución.-->
+  <!--Each node below will contain properties that do not affect runtime behavior.-->
   <Package
     design-time-name="Package">
     <LayoutInfo>
       <GraphLayout
         Capacity="4" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssgle="clr-namespace:Microsoft.SqlServer.Graph.LayoutEngine;assembly=Microsoft.SqlServer.Graph" xmlns:assembly="http://schemas.microsoft.com/winfx/2006/xaml">
         <NodeLayout
-          Size="175,42"
-          Id="Package\Vaciar Fact_Ventas"
-          TopLeft="5.5,5.5" />
-        <NodeLayout
-          Size="141,42"
+          Size="140.8,41.6"
           Id="Package\Fact_Ventas"
           TopLeft="324,131" />
+        <NodeLayout
+          Size="175.2,41.6"
+          Id="Package\Vaciar Fact_Ventas"
+          TopLeft="39.6666647998824,23.6999998734395" />
         <EdgeLayout
           Id="Package.PrecedenceConstraints[Restricción]"
-          TopLeft="93,47.5">
+          TopLeft="127.266664799882,65.2999998734395">
           <EdgeLayout.Curve>
             <mssgle:Curve
               StartConnector="{assembly:Null}"
-              EndConnector="301.5,83.5"
+              EndConnector="267.133335200118,65.7000001265605"
               Start="0,0"
-              End="301.5,76">
+              End="267.133335200118,58.2000001265605">
               <mssgle:Curve.Segments>
                 <mssgle:SegmentCollection
                   Capacity="5">
                   <mssgle:LineSegment
-                    End="0,37.75" />
+                    End="0,28.8500000632803" />
                   <mssgle:CubicBezierSegment
-                    Point1="0,37.75"
-                    Point2="0,41.75"
-                    Point3="4,41.75" />
+                    Point1="0,28.8500000632803"
+                    Point2="0,32.8500000632803"
+                    Point3="4,32.8500000632803" />
                   <mssgle:LineSegment
-                    End="297.5,41.75" />
+                    End="263.133335200118,32.8500000632803" />
                   <mssgle:CubicBezierSegment
-                    Point1="297.5,41.75"
-                    Point2="301.5,41.75"
-                    Point3="301.5,45.75" />
+                    Point1="263.133335200118,32.8500000632803"
+                    Point2="267.133335200118,32.8500000632803"
+                    Point3="267.133335200118,36.8500000632803" />
                   <mssgle:LineSegment
-                    End="301.5,76" />
+                    End="267.133335200118,58.2000001265605" />
                 </mssgle:SegmentCollection>
               </mssgle:Curve.Segments>
             </mssgle:Curve>
@@ -970,14 +970,6 @@ JOIN dw.Dim_Empleado  de  ON de.empleado_id = o.staff_id;</property>
     </LayoutInfo>
   </TaskHost>
   <PipelineComponentMetadata
-    design-time-name="Package\Fact_Ventas\OLE DB Source">
-    <Properties>
-      <Property>
-        <Name>DataSourceViewID</Name>
-      </Property>
-    </Properties>
-  </PipelineComponentMetadata>
-  <PipelineComponentMetadata
     design-time-name="Package\Fact_Ventas\OLE DB Destination">
     <Properties>
       <Property>
@@ -987,6 +979,14 @@ JOIN dw.Dim_Empleado  de  ON de.empleado_id = o.staff_id;</property>
         <Name>TableInfoObjectType</Name>
         <Value
           type="q2:string">Table</Value>
+      </Property>
+    </Properties>
+  </PipelineComponentMetadata>
+  <PipelineComponentMetadata
+    design-time-name="Package\Fact_Ventas\OLE DB Source">
+    <Properties>
+      <Property>
+        <Name>DataSourceViewID</Name>
       </Property>
     </Properties>
   </PipelineComponentMetadata>
